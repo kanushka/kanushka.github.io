@@ -27,7 +27,7 @@
     <meta property="twitter:image" content="https://kanushka.com/images/meta-image.png">
     <meta name="twitter:creator" content="@KanushkaTwi">
 
-    <meta name="theme-color" content="#FFFFFF">
+    <meta name="theme-color" content="#ffffff">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,17 +84,19 @@
     <style>
         /* The whole site is two colors. Everything else is one of them on the other. */
         :root {
-            --ink: #000000;
-            --paper: #FFFFFF;
-            --fg: var(--ink);
+            --ink: #0d1117;
+            --paper: #ffffff;
+            --light-fg: #1f2328;
+            --dark-fg: #f0f6fc;
+            --fg: var(--light-fg);
             --bg: var(--paper);
             --gutter: clamp(16px, 4vw, 48px);
             color-scheme: light;
         }
         @media (prefers-color-scheme: dark) {
-            :root:not([data-theme="light"]) { --fg: var(--paper); --bg: var(--ink); color-scheme: dark; }
+            :root:not([data-theme="light"]) { --fg: var(--dark-fg); --bg: var(--ink); color-scheme: dark; }
         }
-        :root[data-theme="dark"] { --fg: var(--paper); --bg: var(--ink); color-scheme: dark; }
+        :root[data-theme="dark"] { --fg: var(--dark-fg); --bg: var(--ink); color-scheme: dark; }
 
         *, *::before, *::after { box-sizing: border-box; }
 
@@ -192,15 +194,20 @@
             aspect-ratio: 1;
             display: block;
             margin: 0 0 8px -10px;
-            filter: url(#duotone);
+            filter: url(#gray);
             user-select: none;
             -webkit-user-drag: none;
-            /* The avatar stays black on white in both modes; in dark mode it sits on a white disc. */
+            /* The avatar stays grayscale on white in both modes; in dark mode it sits on a white disc. */
             background: var(--paper);
             border-radius: 50%;
             transform-origin: 50% 90%;
         }
         .avatar:hover { animation: nod .6s ease; }
+        .avatar .blink { opacity: 0; animation: blink 8s infinite; }
+        .avatar .glint { transform: translate(110px, 0); animation: glint 8s linear infinite; }
+        @keyframes blink { 0%, 25% { opacity: 0; } 25.1%, 26.9% { opacity: 1; } 27%, 100% { opacity: 0; } }
+        @keyframes glint { 0%, 50% { transform: translate(110px, 0); } 62.5%, 100% { transform: translate(420px, 0); } }
+        @media (prefers-reduced-motion: reduce) { .avatar .blink, .avatar .glint { animation: none; } }
         @keyframes nod {
             30% { transform: rotate(-6deg); }
             65% { transform: rotate(4deg); }
@@ -417,14 +424,14 @@
         gtag('config', 'UA-168533762-1');
     </script>
 
-    <!-- Maps the avatar's shades onto the two site colors -->
+    <!-- Smooth, slightly punchy grayscale for the avatar -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-        <filter id="duotone" color-interpolation-filters="sRGB">
-            <feColorMatrix type="matrix" values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0" />
+        <filter id="gray" color-interpolation-filters="sRGB">
+            <feColorMatrix type="saturate" values="0" />
             <feComponentTransfer>
-                <feFuncR id="dtR" type="discrete" tableValues="0 1" />
-                <feFuncG id="dtG" type="discrete" tableValues="0 1" />
-                <feFuncB id="dtB" type="discrete" tableValues="0 1" />
+                <feFuncR type="linear" slope="1.35" intercept="-0.12" />
+                <feFuncG type="linear" slope="1.35" intercept="-0.12" />
+                <feFuncB type="linear" slope="1.35" intercept="-0.12" />
             </feComponentTransfer>
         </filter>
     </svg>
@@ -439,7 +446,23 @@
 
         <main>
             <section class="who">
-                <img class="avatar" src="images/kanushka-smile.png" alt="Cartoon portrait of Kanushka" width="168" height="168" draggable="false">
+                <svg class="avatar" viewBox="0 0 500 500" width="168" height="168" role="img" aria-label="Cartoon portrait of Kanushka">
+                    <defs>
+                        <clipPath id="lenses"><rect x="150" y="238" width="76" height="52" rx="10"/><rect x="264" y="238" width="78" height="52" rx="10"/></clipPath>
+                    </defs>
+                    <image href="images/kanushka-smile.png" width="500" height="500"/>
+                    <g class="blink">
+                        <ellipse cx="192" cy="253" rx="34" ry="16" fill="#db9461"/>
+                        <ellipse cx="302" cy="254" rx="36" ry="16" fill="#db9461"/>
+                        <path d="M162 251 Q192 267 222 251M270 252 Q302 268 334 252" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round"/>
+                    </g>
+                    <g clip-path="url(#lenses)">
+                        <g class="glint" fill="#fff">
+                            <polygon points="0,220 22,220 -18,310 -40,310" opacity=".85"/>
+                            <polygon points="30,220 38,220 -2,310 -10,310" opacity=".6"/>
+                        </g>
+                    </g>
+                </svg>
                 <h1><span>Kanushka</span><span>Gayan</span></h1>
                 <p class="intro">Software engineer. I learn by day, and build things that make life easier along the way.</p>
                 <a class="game" href="flip-ball/">
@@ -538,7 +561,7 @@
 
             // Swap the two colors
             document.querySelector('.swap').addEventListener('click', function () {
-                var dark = colors().bg.toUpperCase() === '#000000';
+                var dark = colors().bg.toLowerCase() === '#0d1117';
                 var next = dark ? 'light' : 'dark';
                 root.dataset.theme = next;
                 root.toggleAttribute('data-swapped');
