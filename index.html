@@ -203,6 +203,11 @@
             transform-origin: 50% 90%;
         }
         .avatar:hover { animation: nod .6s ease; }
+        .avatar .blink { opacity: 0; animation: blink 8s infinite; }
+        .avatar .glint { transform: translate(110px, 0); animation: glint 8s linear infinite; }
+        @keyframes blink { 0%, 25% { opacity: 0; } 25.1%, 26.9% { opacity: 1; } 27%, 100% { opacity: 0; } }
+        @keyframes glint { 0%, 50% { transform: translate(110px, 0); } 62.5%, 100% { transform: translate(420px, 0); } }
+        @media (prefers-reduced-motion: reduce) { .avatar .blink, .avatar .glint { animation: none; } }
         @keyframes nod {
             30% { transform: rotate(-6deg); }
             65% { transform: rotate(4deg); }
@@ -441,7 +446,23 @@
 
         <main>
             <section class="who">
-                <img class="avatar" src="images/kanushka-smile.png" alt="Cartoon portrait of Kanushka" width="168" height="168" draggable="false">
+                <svg class="avatar" viewBox="0 0 500 500" width="168" height="168" role="img" aria-label="Cartoon portrait of Kanushka">
+                    <defs>
+                        <clipPath id="lenses"><rect x="150" y="238" width="76" height="52" rx="10"/><rect x="264" y="238" width="78" height="52" rx="10"/></clipPath>
+                    </defs>
+                    <image href="images/kanushka-smile.png" width="500" height="500"/>
+                    <g class="blink">
+                        <ellipse cx="192" cy="253" rx="34" ry="16" fill="#db9461"/>
+                        <ellipse cx="302" cy="254" rx="36" ry="16" fill="#db9461"/>
+                        <path d="M162 251 Q192 267 222 251M270 252 Q302 268 334 252" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round"/>
+                    </g>
+                    <g clip-path="url(#lenses)">
+                        <g class="glint" fill="#fff">
+                            <polygon points="0,220 22,220 -18,310 -40,310" opacity=".85"/>
+                            <polygon points="30,220 38,220 -2,310 -10,310" opacity=".6"/>
+                        </g>
+                    </g>
+                </svg>
                 <h1><span>Kanushka</span><span>Gayan</span></h1>
                 <p class="intro">Software engineer. I learn by day, and build things that make life easier along the way.</p>
                 <a class="game" href="flip-ball/">
