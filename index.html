@@ -7,14 +7,14 @@
 
     <!-- Primary Meta Tags -->
     <title>Kanushka Gayan · Software Engineer</title>
-    <meta name="description" content="Kanushka Gayan, software engineer in Sri Lanka. Maker of Sathiya, a free school timetable app, and Mirrorline, a black and white gravity game.">
+    <meta name="description" content="Kanushka Gayan, software engineer in Sri Lanka. Maker of Sathiya, a free school timetable app, Mirrorline, a black and white gravity game, agent skills for coding agents and Keep Rates, a USD/LKR rate tracker.">
     <link rel="canonical" href="https://kanushka.com/">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kanushka.com/">
     <meta property="og:title" content="Kanushka Gayan">
-    <meta property="og:description" content="Kanushka Gayan, software engineer in Sri Lanka. Maker of Sathiya, a free school timetable app, and Mirrorline, a black and white gravity game.">
+    <meta property="og:description" content="Kanushka Gayan, software engineer in Sri Lanka. Maker of Sathiya, a free school timetable app, Mirrorline, a black and white gravity game, agent skills for coding agents and Keep Rates, a USD/LKR rate tracker.">
     <meta property="og:image" content="https://kanushka.com/images/meta-image.png">
     <meta property="og:site_name" content="Kanushka Gayan" />
     <meta property="fb:admins" content="100001052509358" />
@@ -23,7 +23,7 @@
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://kanushka.com/">
     <meta property="twitter:title" content="Kanushka Gayan">
-    <meta property="twitter:description" content="Kanushka Gayan, software engineer in Sri Lanka. Maker of Sathiya, a free school timetable app, and Mirrorline, a black and white gravity game.">
+    <meta property="twitter:description" content="Kanushka Gayan, software engineer in Sri Lanka. Maker of Sathiya, a free school timetable app, Mirrorline, a black and white gravity game, agent skills for coding agents and Keep Rates, a USD/LKR rate tracker.">
     <meta property="twitter:image" content="https://kanushka.com/images/meta-image.png">
     <meta name="twitter:creator" content="@KanushkaTwi">
 
@@ -34,11 +34,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
 
     <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png">
     <link rel="manifest" href="icons/site.webmanifest">
 
-    <script data-ad-client="ca-pub-2490555087432582" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 
     <script type="application/ld+json">
     {
@@ -314,7 +314,14 @@
         .game:hover .go::after { border-width: 6px 0 6px 10px; }
 
         /* Sathiya: a timetable filling in, in the same frame as the game card */
-        .game.sathiya { margin-top: 14px; }
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            max-width: 640px;
+            margin-top: 28px;
+        }
+        .projects .game { max-width: none; margin-top: 0; }
         .sathiya .stage {
             background: var(--bg);
             display: grid;
@@ -330,6 +337,44 @@
             86%, 100% { background: transparent; }
         }
         .sathiya .si { font-weight: 600; margin-left: 6px; }
+
+        /* Skills: an install command being typed */
+        .skills .stage {
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            font: 600 .8125rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        .skills .cmd {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid var(--fg);
+            width: 22ch;
+            animation: type 6s steps(22) infinite;
+        }
+        @keyframes type {
+            0% { width: 0; }
+            45%, 90% { width: 22ch; }
+            100% { width: 0; }
+        }
+
+        /* Keep Rates: a rate line that steps like a bank board */
+        .rates .stage { background: var(--bg); }
+        .rates svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .rates path {
+            fill: none;
+            stroke: var(--fg);
+            stroke-width: 3;
+            stroke-linejoin: round;
+            stroke-dasharray: 520;
+            animation: trace 6s linear infinite;
+        }
+        @keyframes trace {
+            0% { stroke-dashoffset: 520; }
+            60%, 90% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -520; }
+        }
         /* Contacts */
         .contacts h2 {
             margin: 0 0 14px;
@@ -416,6 +461,9 @@
             main { grid-template-columns: 1fr; align-items: start; }
             .intro { max-width: 34ch; }
         }
+        @media (max-width: 560px) {
+            .projects { grid-template-columns: 1fr; max-width: 420px; }
+        }
         @media (max-width: 420px) {
             .row { grid-template-columns: 22px 1fr; }
             .row .handle { grid-column: 2; margin-top: -10px; }
@@ -429,15 +477,6 @@
 </head>
 
 <body>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-168533762-1"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'UA-168533762-1');
-    </script>
-
     <!-- Smooth, slightly punchy grayscale for the avatar -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <filter id="gray" color-interpolation-filters="sRGB">
@@ -479,12 +518,13 @@
                 </svg>
                 <h1><span>Kanushka</span><span>Gayan</span></h1>
                 <p class="intro">Software engineer. I learn by day, and build things that make life easier along the way.</p>
+                <div class="projects">
                 <a class="game" href="https://games.kanushka.com/mirrorline/">
                     <span class="stage" aria-hidden="true"><span class="rider"></span></span>
                     <span class="label">
                         <span>
                             <strong>Play Mirrorline</strong>
-                            <small>A black and white gravity game I made</small>
+                            <small>A black and white gravity game</small>
                         </span>
                         <span class="go" aria-hidden="true">Play</span>
                     </span>
@@ -499,6 +539,27 @@
                         <span class="go" aria-hidden="true">Visit</span>
                     </span>
                 </a>
+                <a class="game skills" href="https://skills.kanushka.com/">
+                    <span class="stage" aria-hidden="true"><span class="cmd">$ npx skills add kanushka</span></span>
+                    <span class="label">
+                        <span>
+                            <strong>Agent Skills</strong>
+                            <small>Skills I use with coding agents</small>
+                        </span>
+                        <span class="go" aria-hidden="true">Browse</span>
+                    </span>
+                </a>
+                <a class="game rates" href="https://keeprates.kanushka.com/">
+                    <span class="stage" aria-hidden="true"><svg viewBox="0 0 400 96" preserveAspectRatio="none"><path d="M0 62H70V40H150V52H215V28H290V44H345V20H400"/></svg></span>
+                    <span class="label">
+                        <span>
+                            <strong>Keep Rates</strong>
+                            <small>USD to LKR bank rates</small>
+                        </span>
+                        <span class="go" aria-hidden="true">Check</span>
+                    </span>
+                </a>
+                </div>
             </section>
 
             <section class="contacts" aria-labelledby="contact-title">
