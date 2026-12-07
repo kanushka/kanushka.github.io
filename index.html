@@ -128,18 +128,57 @@
             outline-offset: 3px;
         }
 
-        #dots {
+        body::before {
+            content: "";
             position: fixed;
             inset: 0;
+            z-index: -1;
+            background: var(--bg);
+            transition: background-color .45s ease;
+        }
+
+        /* A white shape in difference mode swaps the two colors wherever it passes. */
+        .morph {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            overflow: hidden;
+            pointer-events: none;
+            mix-blend-mode: difference;
+        }
+        .morph .path {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: clamp(300px, 52vmax, 640px);
+            aspect-ratio: 1;
+            transform: translate(55vw, -18vh);
+            animation: drift 34s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+        .morph .shape {
             width: 100%;
             height: 100%;
-            pointer-events: none;
-            z-index: 0;
+            background: #fff;
+            border-radius: 62% 38% 34% 66% / 58% 32% 68% 42%;
+            animation: morph 11s ease-in-out infinite alternate, turn 38s linear infinite;
         }
+        @keyframes drift {
+            0% { transform: translate(55vw, -18vh); }
+            33% { transform: translate(-22vw, 22vh); }
+            66% { transform: translate(48vw, 48vh); }
+            100% { transform: translate(-14vw, 72vh); }
+        }
+        @keyframes morph {
+            0% { border-radius: 62% 38% 34% 66% / 58% 32% 68% 42%; }
+            50% { border-radius: 38% 62% 60% 40% / 44% 62% 38% 56%; }
+            100% { border-radius: 52% 48% 30% 70% / 36% 54% 46% 64%; }
+        }
+        @keyframes turn { to { rotate: 360deg; } }
+        @media print { .morph { display: none; } }
 
         .page {
             position: relative;
-            z-index: 1;
             min-height: 100vh;
             min-height: 100svh;
             display: grid;
@@ -202,6 +241,8 @@
             aspect-ratio: 1;
             display: block;
             margin: 0 0 8px -10px;
+            position: relative;
+            z-index: 3;
             filter: url(#gray);
             user-select: none;
             -webkit-user-drag: none;
@@ -488,8 +529,6 @@
         </filter>
     </svg>
 
-    <canvas id="dots" aria-hidden="true"></canvas>
-
     <div class="page">
         <header class="bar">
             <a class="domain" href="/">kanushka.com</a>
@@ -624,10 +663,11 @@
         </footer>
     </div>
 
+    <div class="morph" aria-hidden="true"><div class="path"><div class="shape"></div></div></div>
+
     <script>
         (function () {
             var root = document.documentElement;
-            var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             document.getElementById('year').textContent = new Date().getFullYear();
 
             function colors() {
@@ -649,7 +689,6 @@
                 root.toggleAttribute('data-swapped');
                 try { localStorage.setItem('theme', next); } catch (e) {}
                 syncThemeColor();
-                draw();
             });
 
             // Copy email
@@ -665,61 +704,9 @@
                 });
             });
 
-            // Dot field: dots swell around the pointer or finger
-            var canvas = document.getElementById('dots');
-            var ctx = canvas.getContext('2d');
-            var gap = 26, base = .8, reach = 150, grow = 4.2;
-            var px = -9999, py = -9999, tx = -9999, ty = -9999, w, h, dpr, raf = null;
-
-            function resize() {
-                dpr = Math.min(window.devicePixelRatio || 1, 2);
-                w = window.innerWidth; h = window.innerHeight;
-                canvas.width = w * dpr; canvas.height = h * dpr;
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                draw();
-            }
-
-            function draw() {
-                ctx.clearRect(0, 0, w, h);
-                ctx.fillStyle = colors().fg;
-                var ox = (w % gap) / 2, oy = (h % gap) / 2;
-                for (var y = oy; y < h; y += gap) {
-                    for (var x = ox; x < w; x += gap) {
-                        var d = Math.hypot(x - px, y - py);
-                        var r = base;
-                        if (d < reach) {
-                            var t = 1 - d / reach;
-                            r += grow * t * t;
-                        }
-                        ctx.beginPath();
-                        ctx.arc(x, y, r, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-                }
-            }
-
-            function tick() {
-                px += (tx - px) * .18; py += (ty - py) * .18;
-                draw();
-                if (Math.abs(tx - px) > .5 || Math.abs(ty - py) > .5) raf = requestAnimationFrame(tick);
-                else raf = null;
-            }
-
-            function move(x, y) {
-                tx = x; ty = y;
-                if (px < -1000) { px = x; py = y; }
-                if (reduceMotion) { px = x; py = y; draw(); return; }
-                if (!raf) raf = requestAnimationFrame(tick);
-            }
-
-            window.addEventListener('pointermove', function (e) { move(e.clientX, e.clientY); }, { passive: true });
-            window.addEventListener('pointerdown', function (e) { move(e.clientX, e.clientY); }, { passive: true });
-            document.addEventListener('pointerleave', function () { move(-9999, -9999); px = py = -9999; draw(); });
-            window.addEventListener('resize', resize);
-            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { syncThemeColor(); draw(); });
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { syncThemeColor(); });
 
             syncThemeColor();
-            resize();
         })();
     </script>
 </body>
