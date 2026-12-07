@@ -1,2 +1,4 @@
 /flip-ball https://games.kanushka.com/mirrorline/ 301
 /flip-ball/* https://games.kanushka.com/mirrorline/ 301
+/.claude/* /404 302
+/README.md /404 302
