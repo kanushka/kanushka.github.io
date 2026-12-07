@@ -2,6 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kanushka.com/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://kanushka.com/games/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://kanushka.com/sathiya/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://kanushka.com/skills/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://kanushka.com/contact/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>
