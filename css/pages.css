@@ -44,16 +44,14 @@ a { color: inherit; }
 
 .bar {
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 8px 24px;
     padding: 20px 0;
     font-weight: 600;
 }
 .bar .domain { text-decoration: none; letter-spacing: -.01em; }
 
-.nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 20px; font-weight: 600; }
 .nav a { text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
 .nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--fg); }
 
@@ -115,7 +113,15 @@ code {
     padding: 2px 8px;
 }
 
-footer { padding: 20px 0 28px; font-size: .9375rem; }
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 24px;
+    padding: 20px 0 28px;
+    font-size: .9375rem;
+}
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
